@@ -84,23 +84,35 @@
     go(Math.floor((items.length - 1) / 2), true); mark(); addEventListener("resize", mark);
   });
 
-  /* lead forms continue in WhatsApp */
+  /* lead forms (30.11): one button — the details go to Yuval's email (backup) and into a ready WhatsApp message */
   [].forEach.call(doc.querySelectorAll("form.lead"), function (f) {
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var b = f.querySelector("button[type=submit]");
-      if (b) { b.dataset.t = b.textContent; b.textContent = "ממשיכים בוואטסאפ…"; }
-      /* 30.11: the details travel inside the WhatsApp message (they used to be lost) */
-      var lines = [f.getAttribute("data-intro") || ""];
+      var b = f.querySelector("button[type=submit]"), st = f.querySelector(".form-status");
+      if (b) { b.dataset.t = b.textContent; b.textContent = "שולחת…"; b.disabled = true; }
+      var lines = [f.getAttribute("data-intro") || ""], fd = new FormData();
       [].forEach.call(f.querySelectorAll("[data-k]"), function (el) {
         var v = el.value.trim();
         if (el.tagName === "SELECT") { var o = el.options[el.selectedIndex]; v = (o && o.getAttribute("data-msg")) || v; }
-        if (v) lines.push(el.getAttribute("data-k") + ": " + v);
+        if (v) { lines.push(el.getAttribute("data-k") + ": " + v); fd.append(el.getAttribute("data-k"), v); }
       });
-      location.href = f.getAttribute("data-wa") + "?text=" + encodeURIComponent(lines.join("\n").trim());
+      fd.append("_subject", f.getAttribute("data-subject") || "פנייה מהאתר");
+      fd.append("_template", "table"); fd.append("_captcha", "false");
+      var wa = f.getAttribute("data-wa") + "?text=" + encodeURIComponent(lines.join("\n").trim());
+      var go = function (ok) {
+        if (st) st.textContent = ok ? f.getAttribute("data-ok") : "עכשיו נפתח וואטסאפ עם הודעה מוכנה, רק ללחוץ שליחה.";
+        setTimeout(function () { location.href = wa; }, ok ? 2200 : 900);
+      };
+      var url = f.getAttribute("data-mail"), done = false, fin = function (ok) { if (!done) { done = true; go(ok); } };
+      if (!url || !window.fetch) return fin(false);
+      setTimeout(function () { fin(false); }, 6000);
+      fetch(url, { method: "POST", body: fd, headers: { Accept: "application/json" }, keepalive: true })
+        .then(function (r) { return r.json(); })
+        .then(function (j) { fin(j && String(j.success) === "true"); })
+        .catch(function () { fin(false); });
     });
   });
   addEventListener("pageshow", function () {
-    [].forEach.call(doc.querySelectorAll("form.lead button[data-t]"), function (b) { b.textContent = b.dataset.t; });
+    [].forEach.call(doc.querySelectorAll("form.lead button[data-t]"), function (b) { b.textContent = b.dataset.t; b.disabled = false; });
   });
 })();
