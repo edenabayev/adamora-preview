@@ -457,3 +457,11 @@ footer .f-social svg{width:20px;height:20px}
 .wa-float svg{width:30px;height:30px}
 @media print{.wa-float{display:none}}
 @media (max-width:860px){footer{padding-bottom:88px}}
+/* 30.11 (Yuval): contact sections ("בואי נדבר") on the products' light background instead of dark green */
+.cta{background:var(--mint-soft);color:var(--ink)}
+.cta h2,.cta .kicker{color:var(--forest)}
+.cta .btn{background:var(--forest);color:#fff;border-color:var(--forest)}
+.cta .btn.ghost,.cta .btn.ghost:hover{background:transparent;color:var(--forest);border-color:var(--forest)}
+.cta a:focus-visible,.cta button:focus-visible,.cta summary:focus-visible,.cta input:focus-visible,.cta select:focus-visible{outline-color:var(--forest)}
+.cta form.lead label{color:var(--ink)}
+.cta form.lead input,.cta form.lead select{border-color:var(--line)}
