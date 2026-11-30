@@ -25,7 +25,7 @@
 <link rel="preload" href="../fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=2">
 <link rel="stylesheet" href="site.css?v=29">
-<script src="site.js?v=4" defer></script>
+<script src="site.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
@@ -161,12 +161,12 @@
   <div class="wrap stack" style="justify-items:center"><span class="secno">2.10</span>
     <h2>ספרו לי על הקבוצה שלכן</h2>
     <p>משאירות פרטים — ואני חוזרת אליכן בשיחה עם הצעה שמתאימה לכן.</p>
-    <form class="lead" data-wa="https://wa.link/64q9ls">
-      <label>שם<input type="text" autocomplete="name"></label>
-      <label>טלפון<input type="tel" autocomplete="tel"></label>
-      <label>כמה אתן<select><option>4–10</option><option>10–20</option><option>20–30</option><option>יותר מ-30</option></select></label>
-      <label>איפה<select><option>אצלך</option><option>אצלנו</option><option>נחליט יחד</option></select></label>
-      <label class="full">מה בא לכן<input type="text" placeholder="ארומתרפיה / רוקחות / יוגה / ריטריט / נחליט יחד"></label>
+    <form class="lead" data-wa="https://wa.me/972548061670" data-intro="היי יובל, הגעתי מהאתר ואשמח לשמוע על סדנה לקבוצה שלנו 🌿">
+      <label>שם<input type="text" autocomplete="name" data-k="שם"></label>
+      <label>טלפון<input type="tel" autocomplete="tel" data-k="טלפון"></label>
+      <label>כמה אתן<select data-k="כמה אנחנו"><option>4–10</option><option>10–20</option><option>20–30</option><option>יותר מ-30</option></select></label>
+      <label>איפה<select data-k="איפה"><option data-msg="אצלנו">אצלך</option><option data-msg="אצלך">אצלנו</option><option>נחליט יחד</option></select></label>
+      <label class="full">מה בא לכן<input type="text" data-k="מה בא לנו" placeholder="ארומתרפיה / רוקחות / יוגה / ריטריט / נחליט יחד"></label>
       <div class="full" style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center">
         <button class="btn" type="submit">שליחה</button>
         <a class="btn ghost" href="https://wa.link/64q9ls">או ישר לוואטסאפ</a>

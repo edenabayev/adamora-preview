@@ -90,7 +90,14 @@
       e.preventDefault();
       var b = f.querySelector("button[type=submit]");
       if (b) { b.dataset.t = b.textContent; b.textContent = "ממשיכים בוואטסאפ…"; }
-      location.href = f.getAttribute("data-wa");
+      /* 30.11: the details travel inside the WhatsApp message (they used to be lost) */
+      var lines = [f.getAttribute("data-intro") || ""];
+      [].forEach.call(f.querySelectorAll("[data-k]"), function (el) {
+        var v = el.value.trim();
+        if (el.tagName === "SELECT") { var o = el.options[el.selectedIndex]; v = (o && o.getAttribute("data-msg")) || v; }
+        if (v) lines.push(el.getAttribute("data-k") + ": " + v);
+      });
+      location.href = f.getAttribute("data-wa") + "?text=" + encodeURIComponent(lines.join("\n").trim());
     });
   });
   addEventListener("pageshow", function () {
