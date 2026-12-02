@@ -1,0 +1,204 @@
+# Cloudflare Pages _redirects — adamora.co.il, WordPress -> static site (QA 17.11.2026)
+# Put this file at the ROOT of the deployed folder (next to index.html).
+# Cloudflare matches the RAW request path as a string: %D7 vs %d7 and '/' vs no '/' are DIFFERENT,
+# so every Hebrew path appears 4 times (WordPress/Google use lowercase %d7, browsers send uppercase %D7).
+# Targets are extensionless because Cloudflare Pages itself 308-redirects /about.html -> /about.
+# Limits: 2,000 static + 100 dynamic rules. This file: see counts at the bottom.
+
+# אודות  — page: אודות
+/%D7%90%D7%95%D7%93%D7%95%D7%AA/ /about 301
+/%D7%90%D7%95%D7%93%D7%95%D7%AA /about 301
+/%d7%90%d7%95%d7%93%d7%95%d7%aa/ /about 301
+/%d7%90%d7%95%d7%93%d7%95%d7%aa /about 301
+# הצוות  — page id 6: slug 'team' but the page IS the workshops page ('סדנאות רוקחות וארומתרפיה לקבוצות וארגונים')
+/%D7%94%D7%A6%D7%95%D7%95%D7%AA/ /workshops 301
+/%D7%94%D7%A6%D7%95%D7%95%D7%AA /workshops 301
+/%d7%94%d7%a6%d7%95%d7%95%d7%aa/ /workshops 301
+/%d7%94%d7%a6%d7%95%d7%95%d7%aa /workshops 301
+# דף-הבית  — page id 5: the front page's own slug -> /
+/%D7%93%D7%A3-%D7%94%D7%91%D7%99%D7%AA/ / 301
+/%D7%93%D7%A3-%D7%94%D7%91%D7%99%D7%AA / 301
+/%d7%93%d7%a3-%d7%94%d7%91%d7%99%d7%aa/ / 301
+/%d7%93%d7%a3-%d7%94%d7%91%d7%99%d7%aa / 301
+# מדיניות-פרטיות  — page id 1741 -> planned privacy.html (port the 17.10 text verbatim)
+/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA/ /privacy 301
+/%D7%9E%D7%93%D7%99%D7%A0%D7%99%D7%95%D7%AA-%D7%A4%D7%A8%D7%98%D7%99%D7%95%D7%AA /privacy 301
+/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%a4%d7%a8%d7%98%d7%99%d7%95%d7%aa/ /privacy 301
+/%d7%9e%d7%93%d7%99%d7%a0%d7%99%d7%95%d7%aa-%d7%a4%d7%a8%d7%98%d7%99%d7%95%d7%aa /privacy 301
+# הצהרת-נגישות  — page id 1762 -> planned accessibility.html (port + refresh for the new site)
+/%D7%94%D7%A6%D7%94%D7%A8%D7%AA-%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA/ /accessibility 301
+/%D7%94%D7%A6%D7%94%D7%A8%D7%AA-%D7%A0%D7%92%D7%99%D7%A9%D7%95%D7%AA /accessibility 301
+/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa/ /accessibility 301
+/%d7%94%d7%a6%d7%94%d7%a8%d7%aa-%d7%a0%d7%92%d7%99%d7%a9%d7%95%d7%aa /accessibility 301
+# אדמורה-הטיפול-המשולב  — page: הטיפול המשולב
+/%D7%90%D7%93%D7%9E%D7%95%D7%A8%D7%94-%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%94%D7%9E%D7%A9%D7%95%D7%9C%D7%91/ /integrated 301
+/%D7%90%D7%93%D7%9E%D7%95%D7%A8%D7%94-%D7%94%D7%98%D7%99%D7%A4%D7%95%D7%9C-%D7%94%D7%9E%D7%A9%D7%95%D7%9C%D7%91 /integrated 301
+/%d7%90%d7%93%d7%9e%d7%95%d7%a8%d7%94-%d7%94%d7%98%d7%99%d7%a4%d7%95%d7%9c-%d7%94%d7%9e%d7%a9%d7%95%d7%9c%d7%91/ /integrated 301
+/%d7%90%d7%93%d7%9e%d7%95%d7%a8%d7%94-%d7%94%d7%98%d7%99%d7%a4%d7%95%d7%9c-%d7%94%d7%9e%d7%a9%d7%95%d7%9c%d7%91 /integrated 301
+# אדמורה-יוגה  — page: יוגה
+/%D7%90%D7%93%D7%9E%D7%95%D7%A8%D7%94-%D7%99%D7%95%D7%92%D7%94/ /yoga 301
+/%D7%90%D7%93%D7%9E%D7%95%D7%A8%D7%94-%D7%99%D7%95%D7%92%D7%94 /yoga 301
+/%d7%90%d7%93%d7%9e%d7%95%d7%a8%d7%94-%d7%99%d7%95%d7%92%d7%94/ /yoga 301
+/%d7%90%d7%93%d7%9e%d7%95%d7%a8%d7%94-%d7%99%d7%95%d7%92%d7%94 /yoga 301
+# יצירת-קשר  — page: יצירת קשר
+/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8/ /contact 301
+/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A7%D7%A9%D7%A8 /contact 301
+/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8/ /contact 301
+/%d7%99%d7%a6%d7%99%d7%a8%d7%aa-%d7%a7%d7%a9%d7%a8 /contact 301
+# הצעה-לצימרים-2  — page: הצעה לצימרים s (live)
+/%D7%94%D7%A6%D7%A2%D7%94-%D7%9C%D7%A6%D7%99%D7%9E%D7%A8%D7%99%D7%9D-2/ /tzimmerim 301
+/%D7%94%D7%A6%D7%A2%D7%94-%D7%9C%D7%A6%D7%99%D7%9E%D7%A8%D7%99%D7%9D-2 /tzimmerim 301
+/%d7%94%d7%a6%d7%a2%d7%94-%d7%9c%d7%a6%d7%99%d7%9e%d7%a8%d7%99%d7%9d-2/ /tzimmerim 301
+/%d7%94%d7%a6%d7%a2%d7%94-%d7%9c%d7%a6%d7%99%d7%9e%d7%a8%d7%99%d7%9d-2 /tzimmerim 301
+# הצעה-לצימרים  — old slug, already 301 in Rank Math today
+/%D7%94%D7%A6%D7%A2%D7%94-%D7%9C%D7%A6%D7%99%D7%9E%D7%A8%D7%99%D7%9D/ /tzimmerim 301
+/%D7%94%D7%A6%D7%A2%D7%94-%D7%9C%D7%A6%D7%99%D7%9E%D7%A8%D7%99%D7%9D /tzimmerim 301
+/%d7%94%d7%a6%d7%a2%d7%94-%d7%9c%d7%a6%d7%99%d7%9e%d7%a8%d7%99%d7%9d/ /tzimmerim 301
+/%d7%94%d7%a6%d7%a2%d7%94-%d7%9c%d7%a6%d7%99%d7%9e%d7%a8%d7%99%d7%9d /tzimmerim 301
+# שירותים  — old draft page (lorem, 2019) – harmless safety net
+/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D/ /treatments 301
+/%D7%A9%D7%99%D7%A8%D7%95%D7%AA%D7%99%D7%9D /treatments 301
+/%d7%a9%d7%99%d7%a8%d7%95%d7%aa%d7%99%d7%9d/ /treatments 301
+/%d7%a9%d7%99%d7%a8%d7%95%d7%aa%d7%99%d7%9d /treatments 301
+# elementor-1566  — post-sitemap: the Elementor blog listing ('הבלוג של אדמורה')
+/elementor-1566/ /blog 301
+/elementor-1566 /blog 301
+# elementor-2007  — Breath online (Eden) — OWNER: exact abay page
+/elementor-2007/ https://www.abay.co.il/ 301
+/elementor-2007 https://www.abay.co.il/ 301
+# elementor-2023  — breath בדיקה (test page, indexed)
+/elementor-2023/ https://www.abay.co.il/ 301
+/elementor-2023 https://www.abay.co.il/ 301
+# אלמנטור-1723  — Breath/rebirthing draft with lorem ipsum (indexed)
+/%D7%90%D7%9C%D7%9E%D7%A0%D7%98%D7%95%D7%A8-1723/ https://www.abay.co.il/ 301
+/%D7%90%D7%9C%D7%9E%D7%A0%D7%98%D7%95%D7%A8-1723 https://www.abay.co.il/ 301
+/%d7%90%d7%9c%d7%9e%d7%a0%d7%98%d7%95%d7%a8-1723/ https://www.abay.co.il/ 301
+/%d7%90%d7%9c%d7%9e%d7%a0%d7%98%d7%95%d7%a8-1723 https://www.abay.co.il/ 301
+# elementor-1381  — ריברסינג mobile landing (Eden)
+/elementor-1381/ https://www.abay.co.il/ 301
+/elementor-1381 https://www.abay.co.il/ 301
+# author/mrl037_admin  — author archive: Yuval
+/author/mrl037_admin/ /about 301
+/author/mrl037_admin /about 301
+# author/edeabayev  — author archive: Eden (guest) — OWNER: or abay.co.il
+/author/edeabayev/ /blog 301
+/author/edeabayev /blog 301
+# feed  — RSS
+/feed/ /blog 301
+/feed /blog 301
+# comments/feed  — comments RSS
+/comments/feed/ /blog 301
+/comments/feed /blog 301
+
+# The 4 articles keep their URL. Cloudflare's own 'add trailing slash' redirect for Hebrew folders
+# failed in local emulation (raw Hebrew in Location -> 502), so the no-slash forms are redirected explicitly:
+/%D7%90%D7%A8%D7%95%D7%9F-%D7%94%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%94%D7%98%D7%91%D7%A2%D7%99 /%D7%90%D7%A8%D7%95%D7%9F-%D7%94%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%94%D7%98%D7%91%D7%A2%D7%99/ 301
+/%D7%90%D7%A8%D7%95%D7%9F-%D7%94%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%94%D7%98%D7%91%D7%A2%D7%99/index.html /%D7%90%D7%A8%D7%95%D7%9F-%D7%94%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%94%D7%98%D7%91%D7%A2%D7%99/ 301
+/%d7%90%d7%a8%d7%95%d7%9f-%d7%94%d7%aa%d7%a8%d7%95%d7%a4%d7%95%d7%aa-%d7%94%d7%98%d7%91%d7%a2%d7%99 /%D7%90%D7%A8%D7%95%D7%9F-%D7%94%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%94%D7%98%D7%91%D7%A2%D7%99/ 301
+/%d7%90%d7%a8%d7%95%d7%9f-%d7%94%d7%aa%d7%a8%d7%95%d7%a4%d7%95%d7%aa-%d7%94%d7%98%d7%91%d7%a2%d7%99/index.html /%D7%90%D7%A8%D7%95%D7%9F-%D7%94%D7%AA%D7%A8%D7%95%D7%A4%D7%95%D7%AA-%D7%94%D7%98%D7%91%D7%A2%D7%99/ 301
+/%D7%A9%D7%9E%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%9E%D7%99%D7%95%D7%9D /%D7%A9%D7%9E%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%9E%D7%99%D7%95%D7%9D/ 301
+/%D7%A9%D7%9E%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%9E%D7%99%D7%95%D7%9D/index.html /%D7%A9%D7%9E%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%9E%D7%99%D7%95%D7%9D/ 301
+/%d7%a9%d7%9e%d7%a0%d7%99%d7%9d-%d7%90%d7%aa%d7%a8%d7%99%d7%99%d7%9d-%d7%91%d7%99%d7%95%d7%9e%d7%99%d7%95%d7%9d /%D7%A9%D7%9E%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%9E%D7%99%D7%95%D7%9D/ 301
+/%d7%a9%d7%9e%d7%a0%d7%99%d7%9d-%d7%90%d7%aa%d7%a8%d7%99%d7%99%d7%9d-%d7%91%d7%99%d7%95%d7%9e%d7%99%d7%95%d7%9d/index.html /%D7%A9%D7%9E%D7%A0%D7%99%D7%9D-%D7%90%D7%AA%D7%A8%D7%99%D7%99%D7%9D-%D7%91%D7%99%D7%95%D7%9E%D7%99%D7%95%D7%9D/ 301
+/%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D-%D7%A1%D7%99%D7%A0%D7%AA%D7%98%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A8%D7%9E%D7%95%D7%A0%D7%99%D7%9D /%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D-%D7%A1%D7%99%D7%A0%D7%AA%D7%98%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A8%D7%9E%D7%95%D7%A0%D7%99%D7%9D/ 301
+/%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D-%D7%A1%D7%99%D7%A0%D7%AA%D7%98%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A8%D7%9E%D7%95%D7%A0%D7%99%D7%9D/index.html /%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D-%D7%A1%D7%99%D7%A0%D7%AA%D7%98%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A8%D7%9E%D7%95%D7%A0%D7%99%D7%9D/ 301
+/%d7%97%d7%95%d7%9e%d7%a8%d7%99%d7%9d-%d7%a1%d7%99%d7%a0%d7%aa%d7%98%d7%99%d7%99%d7%9d-%d7%95%d7%94%d7%95%d7%a8%d7%9e%d7%95%d7%a0%d7%99%d7%9d /%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D-%D7%A1%D7%99%D7%A0%D7%AA%D7%98%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A8%D7%9E%D7%95%D7%A0%D7%99%D7%9D/ 301
+/%d7%97%d7%95%d7%9e%d7%a8%d7%99%d7%9d-%d7%a1%d7%99%d7%a0%d7%aa%d7%98%d7%99%d7%99%d7%9d-%d7%95%d7%94%d7%95%d7%a8%d7%9e%d7%95%d7%a0%d7%99%d7%9d/index.html /%D7%97%D7%95%D7%9E%D7%A8%D7%99%D7%9D-%D7%A1%D7%99%D7%A0%D7%AA%D7%98%D7%99%D7%99%D7%9D-%D7%95%D7%94%D7%95%D7%A8%D7%9E%D7%95%D7%A0%D7%99%D7%9D/ 301
+/%D7%99%D7%95%D7%92%D7%94-%D7%A2%D7%9C-%D7%9B%D7%99%D7%A1%D7%90 /%D7%99%D7%95%D7%92%D7%94-%D7%A2%D7%9C-%D7%9B%D7%99%D7%A1%D7%90/ 301
+/%D7%99%D7%95%D7%92%D7%94-%D7%A2%D7%9C-%D7%9B%D7%99%D7%A1%D7%90/index.html /%D7%99%D7%95%D7%92%D7%94-%D7%A2%D7%9C-%D7%9B%D7%99%D7%A1%D7%90/ 301
+/%d7%99%d7%95%d7%92%d7%94-%d7%a2%d7%9c-%d7%9b%d7%99%d7%a1%d7%90 /%D7%99%D7%95%D7%92%D7%94-%D7%A2%D7%9C-%D7%9B%D7%99%D7%A1%D7%90/ 301
+/%d7%99%d7%95%d7%92%d7%94-%d7%a2%d7%9c-%d7%9b%d7%99%d7%a1%d7%90/index.html /%D7%99%D7%95%D7%92%D7%94-%D7%A2%D7%9C-%D7%9B%D7%99%D7%A1%D7%90/ 301
+/%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99 /%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99/ 301
+/%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99/index.html /%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99/ 301
+/%d7%a2%d7%99%d7%a1%d7%95%d7%99-%d7%90%d7%a8%d7%95%d7%9e%d7%aa%d7%a8%d7%a4%d7%99 /%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99/ 301
+/%d7%a2%d7%99%d7%a1%d7%95%d7%99-%d7%90%d7%a8%d7%95%d7%9e%d7%aa%d7%a8%d7%a4%d7%99/index.html /%D7%A2%D7%99%D7%A1%D7%95%D7%99-%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99/ 301
+/%D7%A8%D7%99%D7%99%D7%A7%D7%99-%D7%9B%D7%95%D7%97%D7%94-%D7%A9%D7%9C-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94 /%D7%A8%D7%99%D7%99%D7%A7%D7%99-%D7%9B%D7%95%D7%97%D7%94-%D7%A9%D7%9C-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94/ 301
+/%D7%A8%D7%99%D7%99%D7%A7%D7%99-%D7%9B%D7%95%D7%97%D7%94-%D7%A9%D7%9C-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94/index.html /%D7%A8%D7%99%D7%99%D7%A7%D7%99-%D7%9B%D7%95%D7%97%D7%94-%D7%A9%D7%9C-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94/ 301
+/%d7%a8%d7%99%d7%99%d7%a7%d7%99-%d7%9b%d7%95%d7%97%d7%94-%d7%a9%d7%9c-%d7%90%d7%a0%d7%a8%d7%92%d7%99%d7%94 /%D7%A8%D7%99%D7%99%D7%A7%D7%99-%D7%9B%D7%95%D7%97%D7%94-%D7%A9%D7%9C-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94/ 301
+/%d7%a8%d7%99%d7%99%d7%a7%d7%99-%d7%9b%d7%95%d7%97%d7%94-%d7%a9%d7%9c-%d7%90%d7%a0%d7%a8%d7%92%d7%99%d7%94/index.html /%D7%A8%D7%99%D7%99%D7%A7%D7%99-%D7%9B%D7%95%D7%97%D7%94-%D7%A9%D7%9C-%D7%90%D7%A0%D7%A8%D7%92%D7%99%D7%94/ 301
+/%D7%9E%D7%91%D7%98-%D7%94%D7%95%D7%9C%D7%99%D7%A1%D7%98%D7%99-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A0%D7%94 /%D7%9E%D7%91%D7%98-%D7%94%D7%95%D7%9C%D7%99%D7%A1%D7%98%D7%99-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A0%D7%94/ 301
+/%D7%9E%D7%91%D7%98-%D7%94%D7%95%D7%9C%D7%99%D7%A1%D7%98%D7%99-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A0%D7%94/index.html /%D7%9E%D7%91%D7%98-%D7%94%D7%95%D7%9C%D7%99%D7%A1%D7%98%D7%99-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A0%D7%94/ 301
+/%d7%9e%d7%91%d7%98-%d7%94%d7%95%d7%9c%d7%99%d7%a1%d7%98%d7%99-%d7%a2%d7%9c-%d7%90%d7%a7%d7%a0%d7%94 /%D7%9E%D7%91%D7%98-%D7%94%D7%95%D7%9C%D7%99%D7%A1%D7%98%D7%99-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A0%D7%94/ 301
+/%d7%9e%d7%91%d7%98-%d7%94%d7%95%d7%9c%d7%99%d7%a1%d7%98%d7%99-%d7%a2%d7%9c-%d7%90%d7%a7%d7%a0%d7%94/index.html /%D7%9E%D7%91%D7%98-%D7%94%D7%95%D7%9C%D7%99%D7%A1%D7%98%D7%99-%D7%A2%D7%9C-%D7%90%D7%A7%D7%A0%D7%94/ 301
+/%D7%A8%D7%99%D7%A4%D7%95%D7%99-%D7%93%D7%A8%D7%9A-%D7%9B%D7%A4%D7%95%D7%AA-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D /%D7%A8%D7%99%D7%A4%D7%95%D7%99-%D7%93%D7%A8%D7%9A-%D7%9B%D7%A4%D7%95%D7%AA-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D/ 301
+/%D7%A8%D7%99%D7%A4%D7%95%D7%99-%D7%93%D7%A8%D7%9A-%D7%9B%D7%A4%D7%95%D7%AA-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D/index.html /%D7%A8%D7%99%D7%A4%D7%95%D7%99-%D7%93%D7%A8%D7%9A-%D7%9B%D7%A4%D7%95%D7%AA-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D/ 301
+/%d7%a8%d7%99%d7%a4%d7%95%d7%99-%d7%93%d7%a8%d7%9a-%d7%9b%d7%a4%d7%95%d7%aa-%d7%94%d7%a8%d7%92%d7%9c%d7%99%d7%99%d7%9d /%D7%A8%D7%99%D7%A4%D7%95%D7%99-%D7%93%D7%A8%D7%9A-%D7%9B%D7%A4%D7%95%D7%AA-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D/ 301
+/%d7%a8%d7%99%d7%a4%d7%95%d7%99-%d7%93%d7%a8%d7%9a-%d7%9b%d7%a4%d7%95%d7%aa-%d7%94%d7%a8%d7%92%d7%9c%d7%99%d7%99%d7%9d/index.html /%D7%A8%D7%99%D7%A4%D7%95%D7%99-%D7%93%D7%A8%D7%9A-%D7%9B%D7%A4%D7%95%D7%AA-%D7%94%D7%A8%D7%92%D7%9C%D7%99%D7%99%D7%9D/ 301
+/%D7%9B%D7%95%D7%97%D7%9D-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-%D7%A9%D7%9C-%D7%A4%D7%A8%D7%97%D7%99-%D7%91%D7%90%D7%9A /%D7%9B%D7%95%D7%97%D7%9D-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-%D7%A9%D7%9C-%D7%A4%D7%A8%D7%97%D7%99-%D7%91%D7%90%D7%9A/ 301
+/%D7%9B%D7%95%D7%97%D7%9D-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-%D7%A9%D7%9C-%D7%A4%D7%A8%D7%97%D7%99-%D7%91%D7%90%D7%9A/index.html /%D7%9B%D7%95%D7%97%D7%9D-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-%D7%A9%D7%9C-%D7%A4%D7%A8%D7%97%D7%99-%D7%91%D7%90%D7%9A/ 301
+/%d7%9b%d7%95%d7%97%d7%9d-%d7%94%d7%9e%d7%a8%d7%a4%d7%90-%d7%a9%d7%9c-%d7%a4%d7%a8%d7%97%d7%99-%d7%91%d7%90%d7%9a /%D7%9B%D7%95%D7%97%D7%9D-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-%D7%A9%D7%9C-%D7%A4%D7%A8%D7%97%D7%99-%D7%91%D7%90%D7%9A/ 301
+/%d7%9b%d7%95%d7%97%d7%9d-%d7%94%d7%9e%d7%a8%d7%a4%d7%90-%d7%a9%d7%9c-%d7%a4%d7%a8%d7%97%d7%99-%d7%91%d7%90%d7%9a/index.html /%D7%9B%D7%95%D7%97%D7%9D-%D7%94%D7%9E%D7%A8%D7%A4%D7%90-%D7%A9%D7%9C-%D7%A4%D7%A8%D7%97%D7%99-%D7%91%D7%90%D7%9A/ 301
+/%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%94%D7%A4%D7%A8%D7%A2%D7%95%D7%AA-%D7%A7%D7%A9%D7%91-%D7%95%D7%A8%D7%99%D7%9B%D7%95%D7%96 /%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%94%D7%A4%D7%A8%D7%A2%D7%95%D7%AA-%D7%A7%D7%A9%D7%91-%D7%95%D7%A8%D7%99%D7%9B%D7%95%D7%96/ 301
+/%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%94%D7%A4%D7%A8%D7%A2%D7%95%D7%AA-%D7%A7%D7%A9%D7%91-%D7%95%D7%A8%D7%99%D7%9B%D7%95%D7%96/index.html /%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%94%D7%A4%D7%A8%D7%A2%D7%95%D7%AA-%D7%A7%D7%A9%D7%91-%D7%95%D7%A8%D7%99%D7%9B%D7%95%D7%96/ 301
+/%d7%90%d7%a8%d7%95%d7%9e%d7%aa%d7%a8%d7%a4%d7%99%d7%94-%d7%95%d7%94%d7%a4%d7%a8%d7%a2%d7%95%d7%aa-%d7%a7%d7%a9%d7%91-%d7%95%d7%a8%d7%99%d7%9b%d7%95%d7%96 /%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%94%D7%A4%D7%A8%D7%A2%D7%95%D7%AA-%D7%A7%D7%A9%D7%91-%D7%95%D7%A8%D7%99%D7%9B%D7%95%D7%96/ 301
+/%d7%90%d7%a8%d7%95%d7%9e%d7%aa%d7%a8%d7%a4%d7%99%d7%94-%d7%95%d7%94%d7%a4%d7%a8%d7%a2%d7%95%d7%aa-%d7%a7%d7%a9%d7%91-%d7%95%d7%a8%d7%99%d7%9b%d7%95%d7%96/index.html /%D7%90%D7%A8%D7%95%D7%9E%D7%AA%D7%A8%D7%A4%D7%99%D7%94-%D7%95%D7%94%D7%A4%D7%A8%D7%A2%D7%95%D7%AA-%D7%A7%D7%A9%D7%91-%D7%95%D7%A8%D7%99%D7%9B%D7%95%D7%96/ 301
+/%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA /%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA/ 301
+/%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA/index.html /%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA/ 301
+/%d7%94%d7%9e%d7%93%d7%a2-%d7%9e%d7%90%d7%97%d7%95%d7%a8%d7%99-%d7%a8%d7%99%d7%91%d7%a8%d7%a1%d7%99%d7%a0%d7%92-%d7%90%d7%99%d7%9a-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%9e%d7%a9%d7%a0%d7%94-%d7%90%d7%aa /%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA/ 301
+/%d7%94%d7%9e%d7%93%d7%a2-%d7%9e%d7%90%d7%97%d7%95%d7%a8%d7%99-%d7%a8%d7%99%d7%91%d7%a8%d7%a1%d7%99%d7%a0%d7%92-%d7%90%d7%99%d7%9a-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%9e%d7%a9%d7%a0%d7%94-%d7%90%d7%aa/index.html /%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA/ 301
+/%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA /%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA/ 301
+/%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA/index.html /%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA/ 301
+/%d7%9c%d7%9e%d7%94-%d7%9c%d7%a0%d7%a9%d7%95%d7%9d-%d7%99%d7%97%d7%93-%d7%94%d7%9b%d7%95%d7%97-%d7%a9%d7%9c-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%a7%d7%91%d7%95%d7%a6%d7%aa%d7%99%d7%aa /%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA/ 301
+/%d7%9c%d7%9e%d7%94-%d7%9c%d7%a0%d7%a9%d7%95%d7%9d-%d7%99%d7%97%d7%93-%d7%94%d7%9b%d7%95%d7%97-%d7%a9%d7%9c-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%a7%d7%91%d7%95%d7%a6%d7%aa%d7%99%d7%aa/index.html /%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA/ 301
+
+# Category root -> blog (the /category/<name>/ archives are the dynamic rule below)
+/category /blog 301
+/category/ /blog 301
+
+# Old Rank Math / WordPress sitemaps -> new sitemap (lets Search Console follow, then remove the old ones there)
+/sitemap_index.xml /sitemap.xml 301
+/post-sitemap.xml /sitemap.xml 301
+/page-sitemap.xml /sitemap.xml 301
+/category-sitemap.xml /sitemap.xml 301
+/wp-sitemap.xml /sitemap.xml 301
+
+# Internal leftovers of the new build
+/start.html / 301
+/start / 301
+# legal.html is superseded by privacy.html + accessibility.html (never public on the live site) — if it is retired:
+/legal.html /privacy 301
+/legal /privacy 301
+
+# ── dynamic rules last (Cloudflare evaluates static rules faster when they come first) ──
+# Old date permalinks (the Rank Math regex rule that exists today) -> /<slug>/
+/2023/:m/:d/:slug/ /:slug/ 301
+/2023/:m/:d/:slug /:slug/ 301
+/2024/:m/:d/:slug/ /:slug/ 301
+/2024/:m/:d/:slug /:slug/ 301
+/2025/:m/:d/:slug/ /:slug/ 301
+/2025/:m/:d/:slug /:slug/ 301
+/2026/:m/:d/:slug/ /:slug/ 301
+/2026/:m/:d/:slug /:slug/ 301
+
+# Category archives (+ their feeds and /page/N/) -> blog
+/category/* /blog 301
+
+# Per-post feeds: /<slug>/feed/ -> /<slug>/
+/:slug/feed/ /:slug/ 301
+/:slug/feed /:slug/ 301
+
+# NOT redirected on purpose (they exist on the new site with the same path):
+#   /%d7%90%d7%a8%d7%95%d7%9f-%d7%94%d7%aa%d7%a8%d7%95%d7%a4%d7%95%d7%aa-%d7%94%d7%98%d7%91%d7%a2%d7%99/   (ארון-התרופות-הטבעי)
+#   /%d7%a9%d7%9e%d7%a0%d7%99%d7%9d-%d7%90%d7%aa%d7%a8%d7%99%d7%99%d7%9d-%d7%91%d7%99%d7%95%d7%9e%d7%99%d7%95%d7%9d/   (שמנים-אתריים-ביומיום)
+#   /%d7%97%d7%95%d7%9e%d7%a8%d7%99%d7%9d-%d7%a1%d7%99%d7%a0%d7%aa%d7%98%d7%99%d7%99%d7%9d-%d7%95%d7%94%d7%95%d7%a8%d7%9e%d7%95%d7%a0%d7%99%d7%9d/   (חומרים-סינתטיים-והורמונים)
+#   /%d7%99%d7%95%d7%92%d7%94-%d7%a2%d7%9c-%d7%9b%d7%99%d7%a1%d7%90/   (יוגה-על-כיסא)
+#   /%d7%a2%d7%99%d7%a1%d7%95%d7%99-%d7%90%d7%a8%d7%95%d7%9e%d7%aa%d7%a8%d7%a4%d7%99/   (עיסוי-ארומתרפי)
+#   /%d7%a8%d7%99%d7%99%d7%a7%d7%99-%d7%9b%d7%95%d7%97%d7%94-%d7%a9%d7%9c-%d7%90%d7%a0%d7%a8%d7%92%d7%99%d7%94/   (רייקי-כוחה-של-אנרגיה)
+#   /%d7%9e%d7%91%d7%98-%d7%94%d7%95%d7%9c%d7%99%d7%a1%d7%98%d7%99-%d7%a2%d7%9c-%d7%90%d7%a7%d7%a0%d7%94/   (מבט-הוליסטי-על-אקנה)
+#   /%d7%a8%d7%99%d7%a4%d7%95%d7%99-%d7%93%d7%a8%d7%9a-%d7%9b%d7%a4%d7%95%d7%aa-%d7%94%d7%a8%d7%92%d7%9c%d7%99%d7%99%d7%9d/   (ריפוי-דרך-כפות-הרגליים)
+#   /%d7%9b%d7%95%d7%97%d7%9d-%d7%94%d7%9e%d7%a8%d7%a4%d7%90-%d7%a9%d7%9c-%d7%a4%d7%a8%d7%97%d7%99-%d7%91%d7%90%d7%9a/   (כוחם-המרפא-של-פרחי-באך)
+#   /%d7%90%d7%a8%d7%95%d7%9e%d7%aa%d7%a8%d7%a4%d7%99%d7%94-%d7%95%d7%94%d7%a4%d7%a8%d7%a2%d7%95%d7%aa-%d7%a7%d7%a9%d7%91-%d7%95%d7%a8%d7%99%d7%9b%d7%95%d7%96/   (ארומתרפיה-והפרעות-קשב-וריכוז)
+# MUST be ported to the new site at the same path (owner decision 22.10 §6 / 18.10) — no redirect:
+#   /%d7%94%d7%9e%d7%93%d7%a2-%d7%9e%d7%90%d7%97%d7%95%d7%a8%d7%99-%d7%a8%d7%99%d7%91%d7%a8%d7%a1%d7%99%d7%a0%d7%92-%d7%90%d7%99%d7%9a-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%9e%d7%a9%d7%a0%d7%94-%d7%90%d7%aa/   (המדע-מאחורי-ריברסינג-איך-נשימה-משנה-את)
+#   /%d7%9c%d7%9e%d7%94-%d7%9c%d7%a0%d7%a9%d7%95%d7%9d-%d7%99%d7%97%d7%93-%d7%94%d7%9b%d7%95%d7%97-%d7%a9%d7%9c-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%a7%d7%91%d7%95%d7%a6%d7%aa%d7%99%d7%aa/   (למה-לנשום-יחד-הכוח-של-נשימה-קבוצתית)
+# Fallbacks ONLY if the owner decides NOT to port them (uncomment the matching block):
+# /%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA/ https://www.abay.co.il/ 301
+# /%D7%94%D7%9E%D7%93%D7%A2-%D7%9E%D7%90%D7%97%D7%95%D7%A8%D7%99-%D7%A8%D7%99%D7%91%D7%A8%D7%A1%D7%99%D7%A0%D7%92-%D7%90%D7%99%D7%9A-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%9E%D7%A9%D7%A0%D7%94-%D7%90%D7%AA https://www.abay.co.il/ 301
+# /%d7%94%d7%9e%d7%93%d7%a2-%d7%9e%d7%90%d7%97%d7%95%d7%a8%d7%99-%d7%a8%d7%99%d7%91%d7%a8%d7%a1%d7%99%d7%a0%d7%92-%d7%90%d7%99%d7%9a-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%9e%d7%a9%d7%a0%d7%94-%d7%90%d7%aa/ https://www.abay.co.il/ 301
+# /%d7%94%d7%9e%d7%93%d7%a2-%d7%9e%d7%90%d7%97%d7%95%d7%a8%d7%99-%d7%a8%d7%99%d7%91%d7%a8%d7%a1%d7%99%d7%a0%d7%92-%d7%90%d7%99%d7%9a-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%9e%d7%a9%d7%a0%d7%94-%d7%90%d7%aa https://www.abay.co.il/ 301
+# /%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA/ https://www.abay.co.il/ 301
+# /%D7%9C%D7%9E%D7%94-%D7%9C%D7%A0%D7%A9%D7%95%D7%9D-%D7%99%D7%97%D7%93-%D7%94%D7%9B%D7%95%D7%97-%D7%A9%D7%9C-%D7%A0%D7%A9%D7%99%D7%9E%D7%94-%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99%D7%AA https://www.abay.co.il/ 301
+# /%d7%9c%d7%9e%d7%94-%d7%9c%d7%a0%d7%a9%d7%95%d7%9d-%d7%99%d7%97%d7%93-%d7%94%d7%9b%d7%95%d7%97-%d7%a9%d7%9c-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%a7%d7%91%d7%95%d7%a6%d7%aa%d7%99%d7%aa/ https://www.abay.co.il/ 301
+# /%d7%9c%d7%9e%d7%94-%d7%9c%d7%a0%d7%a9%d7%95%d7%9d-%d7%99%d7%97%d7%93-%d7%94%d7%9b%d7%95%d7%97-%d7%a9%d7%9c-%d7%a0%d7%a9%d7%99%d7%9e%d7%94-%d7%a7%d7%91%d7%95%d7%a6%d7%aa%d7%99%d7%aa https://www.abay.co.il/ 301
+
+# counts: static=123 (limit 2000), dynamic=11 (limit 100)

@@ -1,0 +1,468 @@
+/* additions on top of ../style.css — the v1 design stays untouched */
+@font-face{font-family:"Authentica";src:url("../fonts/authentica.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+05D0-05EA,U+05F3-05F4}
+.hero figure video.hero-video{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 14px 14px;background:var(--sand)}
+.hero h1.hand{font-family:var(--hand);color:var(--forest);font-weight:400;font-size:clamp(44px,6.4vw,74px);line-height:1.08;letter-spacing:0}
+.top nav{gap:18px;font-size:15px}
+.note-line{font-size:17px;color:var(--ink-soft)}
+.logos{display:flex;flex-wrap:wrap;gap:18px 34px;align-items:center;justify-content:center}
+.logos img{height:44px;width:auto;max-width:220px;opacity:.9;color:var(--forest)}
+.logos img.svg{height:40px}
+.logos img.wide{height:30px}
+.logos img[alt="Shak-it"]{height:40px}
+.logos img[alt="סנטרל פארק"]{height:38px}
+.logos .tx{font-weight:600;color:var(--forest);font-size:15px;letter-spacing:.01em;border:1px solid var(--line);border-radius:8px;padding:7px 14px;line-height:1.2;opacity:.9}
+.small{font-size:15px;color:var(--ink-soft)}
+.stack.tight{gap:14px}
+.card h3{margin:0}
+.card .price{font-size:15px;color:var(--ink-soft)}
+.list{display:grid;gap:10px;padding-inline-start:20px;margin:0}
+.author-box{display:flex;gap:14px;align-items:center;background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:15px}
+.author-box b{color:var(--forest)}
+.posts{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.post{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;gap:8px;align-content:start}
+.post .meta{font-size:14px;color:var(--ink-soft)}
+.post h3{font-size:20px;font-weight:600;margin:0}
+.testis{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;font-size:16px}
+.testi small{color:var(--ink-soft)}
+.dates-list{display:grid;gap:12px;max-width:640px}
+.date{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.date .d{font-family:var(--hand);color:var(--forest);font-size:30px;line-height:1}
+.date.empty{border-style:dashed;color:var(--ink-soft)}
+.hub{display:grid;gap:12px}
+.hub a.row{display:grid;grid-template-columns:40px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px;text-decoration:none;color:var(--ink)}
+.hub a.row:hover{border-color:var(--forest)}
+.hub .n{font-family:var(--hand);color:var(--forest);font-size:30px;line-height:1}
+.hub .tag{font-size:13px;color:var(--ink-soft)}
+@media (max-width:860px){.posts{grid-template-columns:1fr}.date{grid-template-columns:auto 1fr}.date .btn{grid-column:2}}
+
+/* ——— section numbers: hidden; visible only with ?n=1 (for review conversations) ——— */
+.wrap{position:relative}
+.secno{display:none}
+.show-n .secno{display:block;position:absolute;top:-26px;inset-inline-end:0;z-index:2;pointer-events:none;opacity:.6;
+  font-size:11px;letter-spacing:.08em;color:#6B5516;background:rgba(255,243,196,.75);border:1px solid rgba(217,184,74,.5);
+  border-radius:5px;padding:0 7px;line-height:1.7;font-variant-numeric:tabular-nums;direction:ltr;width:max-content}
+
+/* ——— products page (7.2 / 7.3): cards built from Yuval's WhatsApp catalog ——— */
+.grp{font-size:22px;font-weight:600;color:var(--forest);margin:22px 0 -4px;padding-top:6px;border-top:1px solid var(--line)}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;align-content:start}
+.prod figure{margin:0;background:var(--sand)}
+.prod img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.prod .noimg{aspect-ratio:1;display:grid;place-items:center;background:var(--sand)}
+.prod .noimg img{width:84px;height:auto;aspect-ratio:auto;object-fit:contain}
+.prod .pb{padding:14px 16px 16px;display:grid;gap:6px;align-content:start}
+.prod h3{font-size:18px;font-weight:600;margin:0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.prod h3 .size{font-size:13px;color:var(--ink-soft);font-weight:400;direction:ltr}
+.prod p{margin:0;font-size:15px;line-height:1.55}
+.prod details{font-size:14px;color:var(--ink-soft);border:0;padding:0}
+.prod details summary{cursor:pointer;color:var(--forest);font-weight:600;list-style:none;font-size:14px;width:max-content}
+.prod details summary::after{content:"";float:none}
+.prod details summary::before{content:"+ ";font-weight:700}
+.prod details[open] summary::before{content:"– "}
+.prod details p{margin-top:6px;line-height:1.55;font-size:14px}
+@media (max-width:860px){.prod-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.prod-grid{grid-template-columns:1fr}}
+.prod-grid.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:860px){.prod-grid.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.prod-grid.four{grid-template-columns:1fr}}
+
+/* ——— round 3 (25.10) ——— */
+.card > img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;margin:-6px 0 4px}
+.doors.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.doors.three{grid-template-columns:1fr}}
+.intro-lines{display:grid;gap:6px;font-size:19px;line-height:1.6;max-width:60ch}
+.intro-lines p{margin:0}
+.notice{background:var(--sand);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin-top:28px;max-width:76ch}
+.notice h3{margin:0 0 10px;font-size:20px;color:var(--forest)}
+.notice ul{margin:0;padding-inline-start:20px;display:grid;gap:8px;font-size:16px;line-height:1.6}
+.faq{max-width:76ch;margin-top:8px}
+.faq h3{font-size:20px;color:var(--forest);margin:0 0 4px}
+.faq details{border-bottom:1px solid var(--line);padding-block:14px}
+.faq summary{font-size:17px}
+.hero figure.logo-fig{background:var(--sand);display:grid;place-items:center;padding:40px}
+.hero figure.logo-fig img{width:60%;max-width:320px;height:auto;object-fit:contain;aspect-ratio:auto;border-radius:0}
+.hero h3.how{font-size:22px;font-weight:600;color:var(--forest);margin:4px 0 -6px}
+/* mobile hardening (Yuval 28.10: text over images on phone) */
+.hero .wrap>*,.story .wrap>*,.doors>*,.cards>*{min-width:0}
+figure{margin:0}
+.hero figure,.story img{position:relative;z-index:0}
+.hero .stack,.story .stack{position:relative;z-index:1;background:transparent}
+@media (max-width:860px){.hero figure{width:100%;margin:0 auto}.hero figure video.hero-video,.hero figure img{height:auto;max-height:70vh}.story .wrap{display:grid}}
+.prod details ul{margin:6px 0 0;padding-inline-start:18px;display:grid;gap:4px;font-size:14px;line-height:1.5}
+.prod details li b{color:var(--ink)}
+/* 1.4 / 1.7 — title-only cards on the home page (Yuval 28.10) */
+.cards.titles a.card{text-decoration:none;color:var(--ink);padding:20px 22px;display:grid;gap:8px;align-content:center;justify-items:start;transition:border-color .2s}
+.cards.titles a.card:hover{border-color:var(--forest)}
+.cards.titles h3{margin:0;font-size:20px}
+/* 5.11 — minimal catalog cards */
+.prod .inc{font-size:14px;color:var(--ink-soft);line-height:1.5}
+.prod .inc b{color:var(--ink)}
+.prod .warn{font-size:13px;color:#8a4b1e;line-height:1.45;border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+/* 5.11 — catalog v3 */
+.prod .pb p{margin:0}
+.prod .pb p+p{margin-top:4px}
+.prod .var{font-size:14px;line-height:1.5}
+.prod .var b{color:var(--forest)}
+.notice ul li b{color:var(--forest)}
+
+/* ——— 15.11 — final look (no review notes) ——— */
+.nowrap{white-space:nowrap}
+.hero .who{display:grid;gap:10px;max-width:56ch}
+.hero .who p:first-child{color:var(--ink);font-weight:400}
+/* 1.3 — two entry cards: equal height, buttons aligned at the bottom, natural width */
+.doors.entry .door .body{display:flex;flex-direction:column;gap:12px}
+.doors.entry .door .body .btn{margin-top:auto;align-self:flex-start}
+/* 1.4 / 1.7 / 1.8 — minimal blocks: name, one paragraph, link, photo */
+.door-block h2{font-family:var(--hand);font-weight:400;font-size:clamp(44px,5.2vw,60px);line-height:1}
+.door-block .lede{max-width:46ch}
+a.more{justify-self:start;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--mint);padding-bottom:1px;transition:border-color .2s}
+a.more:hover{border-color:var(--forest)}
+/* hero photo variants */
+.hero figure.tall img{aspect-ratio:18/25}
+.hero figure.wide img{aspect-ratio:3/2;border-radius:14px}
+@media (min-width:861px){.hero .wrap:has(> figure.wide){grid-template-columns:1fr 1.1fr}}
+/* about — long text */
+.wrap.prose p,.wrap.prose blockquote{max-width:62ch}
+blockquote.quote-line{color:var(--forest);font-size:22px}
+/* mobile menu (the desktop nav is hidden under 860px) */
+.mnav{display:none;border:0;padding:0}
+.mnav summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;border:1px solid var(--line);background:#fff}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary::after{content:none}
+.mnav summary span,.mnav summary span::before,.mnav summary span::after{display:block;width:18px;height:1.5px;background:var(--forest);border-radius:2px;position:relative;content:"";transition:transform .2s,opacity .2s}
+.mnav summary span::before{position:absolute;top:-6px}
+.mnav summary span::after{position:absolute;top:6px}
+.mnav[open] summary span{background:transparent}
+.mnav[open] summary span::before{transform:translateY(6px) rotate(45deg)}
+.mnav[open] summary span::after{transform:translateY(-6px) rotate(-45deg)}
+.mnav nav{position:absolute;top:100%;inset-inline:0;background:var(--paper);border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(16,68,4,.06);display:grid;padding:6px 20px 14px}
+.mnav nav a{display:block;padding:12px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:18px}
+.mnav nav a:last-child{border-bottom:0}
+.mnav nav a[aria-current]{color:var(--forest);font-weight:600}
+@media (max-width:860px){
+  .mnav{display:block}
+  .top .wrap{gap:12px}
+  .top .btn.small{margin-inline-start:auto}
+  .hero figure.wide{max-width:none}
+  .story .wrap > img{order:-1}
+  .door-block h2{font-size:48px}
+}
+/* fix: the .small text utility was greying out small buttons (WhatsApp in the header, door buttons) */
+.btn.small{color:#fff}
+.btn.small.ghost{color:var(--forest)}
+p,.lede,blockquote{text-wrap:pretty}
+/* fix: ghost buttons inside the dark CTA were mint-on-mint (invisible) */
+.cta .btn.ghost{background:transparent;color:var(--mint);border-color:var(--mint)}
+/* door buttons keep their natural width */
+.door .body .btn{justify-self:start}
+/* ——— 15.11 — fixes after the independent QA pass ——— */
+:root{--ink-soft:#63675E}  /* a touch darker: muted text on sand/mint now passes AA (≈5:1) */
+.mnav[open] summary::after{content:none;display:none}   /* base style.css adds "–" to every open <details> */
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+@media (min-width:861px){.story .wrap:has(> img:last-child){grid-template-columns:1.2fr 1fr}}  /* photo column the same width whichever side it is on */
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1 0 auto}
+footer .f-id{display:inline}
+footer .f-where::before{content:" · "}
+@media (max-width:860px){footer .f-id>span{display:block}footer .f-where::before{content:none}}
+/* re-check fixes */
+.mnav nav{gap:0;max-height:calc(100dvh - 76px);overflow-y:auto;overscroll-behavior:contain}
+@media (max-width:860px){.hero figure.tall img{max-height:none}}
+/* ——— 15.11 evening — heading system (Eden): one font for text and headings — Assistant, two weights (400 / 600).
+   Hierarchy comes from size and colour. Authentica only in the home hero line and the three home section names. ——— */
+body{font-weight:400}
+h1,h2{font-weight:400;letter-spacing:-.2px}
+h1{font-size:clamp(34px,4.6vw,52px);line-height:1.2}
+h2{font-size:clamp(28px,3.2vw,38px);line-height:1.25}
+h3{font-weight:600}
+.quote p{font-weight:400}
+.card .num{font-family:var(--body);font-weight:600;font-size:20px;line-height:1;color:var(--forest)}
+.stack > h2 + p, .stack > h2 + .lede{margin-top:-8px}
+/* spacing: a section on the same background as the one before it starts without top padding */
+section.tight{padding-top:0}
+/* QA round 3 */
+.door:not(:has(> img)){grid-template-rows:auto}   /* cards without a photo (yoga: personal / group practice) were clipped */
+button,input,select,textarea{font-family:inherit}
+b,strong{font-weight:600}
+h3{font-size:21px}
+.faq h2{margin:0 0 4px}
+@media (max-width:860px){h3{font-size:19px}.door-block h2{font-size:40px}}
+
+/* ——— 17.11 — Yuval's list (WhatsApp 17.11) ——— */
+/* 7 · a softer white: warm paper instead of bright white, cards a touch lighter than the page */
+:root{--paper:#F8F6F1;--card:#FDFCF9}
+.door,.card,.post,.testi,.prod,.date,.hub a.row,.products figure,.mnav summary{background:var(--card)}
+/* 2 · Safari/iPhone: a photo inside a card filled the whole card and the text ran over it (height:100% in a grid row) */
+.door > img{display:block;width:100%;height:260px;min-height:0;object-fit:cover}
+/* 8 · one font for all headings — the home section names were the last ones in Authentica (it stays only in the hero line) */
+.door-block h2{font-family:var(--body);font-weight:400;font-size:clamp(28px,3.2vw,38px);line-height:1.25}
+@media (max-width:860px){.door-block h2{font-size:clamp(28px,3.2vw,38px)}}
+/* 3 · workshops: swipe carousel ("ככה זה נראה") — replaces the grid that overlapped on iPhone */
+.car-head{display:flex;align-items:end;justify-content:space-between;gap:16px}
+.car-nav{display:flex;gap:10px}
+.car-nav button{width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--forest);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.car-nav button:hover{border-color:var(--forest)}
+.car-track{display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:12px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--mint) transparent}
+.car-track:focus-visible{outline:2px solid var(--forest);outline-offset:4px;border-radius:12px}
+.car-track figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.car-track img{display:block;height:360px;width:auto;max-width:none;border-radius:12px;background:var(--sand)}
+@media (max-width:860px){.car-track img{height:300px}.car-nav{display:none}}
+/* 5 · about opens straight with the story */
+.about-open h1.hi{font-size:clamp(28px,3vw,36px);line-height:1.3;letter-spacing:0}
+.about-open p{max-width:56ch}
+/* 1 · articles */
+.post.has-img{padding-top:0;overflow:hidden}
+.post .post-img{display:block;margin:0 -24px 6px}
+.post .post-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.post h3 a{color:inherit;text-decoration:none}
+.post h3 a:hover{color:var(--forest)}
+.posts.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:860px){.posts.three{grid-template-columns:1fr}}
+.crumbs{font-size:15px;color:var(--ink-soft)}
+.crumbs a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--line)}
+.crumbs a:hover{color:var(--forest)}
+.article-hero h1{font-size:clamp(30px,3.6vw,44px);line-height:1.25}
+.post-meta{font-size:15px;color:var(--ink-soft);margin:0}
+.post-section{padding-top:24px}
+.post-body{max-width:680px;margin-inline:auto;font-size:18.5px;line-height:1.8}
+.post-body > p{margin:0 0 20px}
+.post-body h2{font-size:clamp(25px,2.6vw,30px);margin:44px 0 14px}
+.post-body h3{font-size:20px;margin:30px 0 8px}
+.post-body h3 + p{margin-top:0}
+.post-body ul,.post-body ol{margin:0 0 22px;padding-inline-start:22px;display:grid;gap:10px}
+.post-body li::marker{color:var(--forest)}
+.post-body .lead-list{list-style:none;padding:0;gap:14px}
+.post-body .lead-list li{padding-inline-start:18px;border-inline-start:2px solid var(--mint)}
+.post-body .lead-list b{color:var(--forest)}
+.post-body .steps-list{counter-reset:st;list-style:none;padding:0;gap:12px}
+.post-body .steps-list li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.post-body .steps-list li::before{content:counter(st);width:30px;height:30px;border-radius:999px;background:var(--mint-soft);color:var(--forest);font-weight:600;font-size:15px;display:grid;place-items:center;margin-top:3px}
+.post-note{background:var(--sand);border-radius:12px;padding:16px 20px;margin:4px 0 24px;font-size:16.5px;line-height:1.7}
+.post-note p{margin:0}
+.post-note b{color:var(--forest)}
+.post-body .pull{font-size:clamp(21px,2.2vw,25px);line-height:1.5;color:var(--forest);border-inline-start:3px solid var(--mint);padding-inline-start:20px;margin:30px 0}
+.post-cta{background:var(--mint-soft);border-radius:16px;padding:28px 30px;margin:40px 0 28px;display:grid;gap:12px;justify-items:start}
+.post-cta h2{margin:0;font-size:clamp(24px,2.4vw,28px)}
+.post-cta p{margin:0}
+.cta-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
+.cta-opt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;display:grid;gap:8px;align-content:start;justify-items:start;font-size:16.5px;line-height:1.65}
+.cta-opt h3{margin:0;font-size:18px}
+.cta-opt .btn{margin-top:4px}
+@media (max-width:860px){.post-body{font-size:17.5px}.cta-options{grid-template-columns:1fr}.post-cta{padding:22px 20px}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* images now carry width/height (no layout jump while loading) — keep their CSS height automatic */
+.hero figure img,.story img,.card > img,.prod img,.products img{height:auto}
+.author-box a{white-space:nowrap}
+/* lab page: product background samples (hidden page) */
+.lab-row{display:grid;gap:10px;margin-top:10px}
+.lab-row h3{margin:0}
+.lab-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.lab-grid img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
+.lab-grid figcaption{font-size:14px;color:var(--ink-soft);text-align:center;margin-top:4px}
+@media (max-width:860px){.lab-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* ——— 18.11 — fixes from the overnight QA (accessibility · SEO · visual) ——— */
+/* skip link */
+.skip{position:absolute;top:8px;inset-inline-start:8px;z-index:100;background:var(--forest);color:#fff;padding:10px 18px;border-radius:999px;font-weight:600;text-decoration:none;transform:translateY(-160%);transition:transform .15s}
+.skip:focus{transform:none}
+main:focus{outline:none}
+/* a clear focus ring everywhere (Safari/Firefox default blue was ~2.3:1 on the green) */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.cta a:focus-visible,.cta button:focus-visible,.cta summary:focus-visible,.cta input:focus-visible,.cta select:focus-visible{outline-color:var(--mint)}
+.mnav nav a:focus-visible{outline-offset:-2px}
+/* anchors land below the sticky header */
+html{scroll-padding-top:96px}
+@media (max-height:500px){.top{position:relative}}
+/* home hero: the slogan keeps its look, the intro line is the page's h1 */
+.hero p.slogan{font-family:var(--hand);color:var(--forest);font-weight:400;font-size:clamp(44px,6.4vw,74px);line-height:1.08;letter-spacing:0;margin:0}
+.hero .who h1{font-size:inherit;line-height:inherit;color:var(--ink);font-weight:400;letter-spacing:0;margin:0;font-family:inherit}
+/* video pause / play */
+.hero figure.has-video{position:relative}
+.vid-toggle{position:absolute;bottom:14px;inset-inline-end:14px;z-index:1;width:44px;height:44px;border-radius:999px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 90%,transparent);color:var(--forest);font-size:14px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.vid-toggle:hover{border-color:var(--forest)}
+/* headings that look like h3 but sit at the h2 level */
+.h3{font-size:21px;font-weight:600;line-height:1.25;letter-spacing:0;margin:0}
+@media (max-width:860px){.h3{font-size:19px}}
+.hero .how{font-size:22px;font-weight:600;color:var(--forest);margin:4px 0 -6px;letter-spacing:0;line-height:1.3}
+/* FAQ "+" is decoration, not part of the question */
+summary::after{content:"+";content:"+" / ""}
+details[open] summary::after{content:"–";content:"–" / ""}
+.mnav summary::after,.mnav[open] summary::after,.prod details summary::after{content:none}
+/* placeholders readable in every browser */
+form.lead ::placeholder{color:var(--ink-soft);opacity:1}
+/* touch targets */
+main details > summary{padding-block:6px}
+footer a,.crumbs a{display:inline-block;padding-block:10px}
+.btn.small{min-height:44px;display:inline-flex;align-items:center}
+/* footer: all pages */
+footer .f-nav{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 16px;font-size:15px;order:2}
+footer .f-nav a{color:var(--ink-soft);text-decoration:none}
+footer .f-nav a:hover{color:var(--forest)}
+footer .wrap > span:last-child{order:3}
+/* guest posts: their pictures are 2:1 */
+.guest-hero figure.wide img{aspect-ratio:2/1;border-radius:14px;height:auto}
+/* legal pages */
+.legal h2{font-size:clamp(22px,2.4vw,26px);margin-top:18px}
+.legal ul.list{padding-inline-start:20px}
+/* every <img> now has width/height (no layout jump while loading); CSS height stays automatic unless a rule sets one */
+:where(img){height:auto}
+/* Assistant served from the site itself (OFL) — no Google Fonts request */
+@font-face{font-family:"Assistant";font-style:normal;font-weight:400 600;font-display:swap;src:url("../fonts/assistant-hebrew.woff2") format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Assistant";font-style:normal;font-weight:400 600;font-display:swap;src:url("../fonts/assistant-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+2013-2014,U+2019,U+201C-201D,U+2022,U+2026}
+/* ——— 18.11 — visual QA (WebKit + Chromium) ——— */
+.top{background:rgba(248,246,241,.92);-webkit-backdrop-filter:blur(8px)}   /* iOS < 16.2 ignores color-mix → header had no background */
+.top .logo img{object-fit:contain}
+:root{color-scheme:only light}
+@media (max-width:860px){
+  .hero figure img,.hero figure video.hero-video{max-height:none}
+  .hero figure{max-width:min(420px,56vh)}
+  .hero figure.wide{max-width:min(100%,105vh)}
+  .car-track{align-items:center}
+  .car-track img{height:auto;width:auto;max-height:300px;max-width:calc(100vw - 72px)}
+}
+form.lead{width:100%}
+@media (min-width:600px) and (max-width:860px){.doors.entry{grid-template-columns:1fr 1fr}}
+@media (min-width:861px) and (max-width:1099px){.cards:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
+.top .mnav nav a[aria-current]{border-bottom-color:var(--line)}
+.top .mnav nav a[aria-current]:last-child{border-bottom-color:transparent}
+@media (max-width:860px) and (max-height:500px){.mnav nav{grid-template-columns:1fr 1fr;column-gap:24px}}
+.author-box img{object-fit:contain}
+@media print{
+  .top{position:static}
+  .mnav,.car-nav,.btn,form.lead,video,.vid-toggle,.skip{display:none!important}
+  .cta,.cta *{color:#3A2F26!important;background:none!important}
+  section{padding-block:24px}
+  .car-track{flex-wrap:wrap;overflow:visible}
+  .door,.card,.prod,.post,.testi,figure{break-inside:avoid}
+}
+/* ——— 23.11 — the design meeting (Eden + Yuval). Only the existing colour variables, so a new palette drops in later ——— */
+/* header: the page you are on glows softly; hover gets the same colour */
+.top nav{gap:4px}
+.top nav a{padding:6px 11px;border-radius:999px;transition:background-color .25s,color .25s,box-shadow .25s}
+.top nav a:hover{background:var(--mint-soft);color:var(--forest)}
+.top nav a[aria-current]{border-bottom:0;background:var(--mint);color:var(--forest);font-weight:600;animation:navglow 3.6s ease-in-out infinite}
+@keyframes navglow{0%,100%{box-shadow:0 0 0 0 rgba(205,236,218,0),0 0 10px 1px rgba(205,236,218,.55)}50%{box-shadow:0 0 0 3px rgba(205,236,218,.45),0 0 22px 6px rgba(205,236,218,.8)}}
+@media (min-width:861px) and (max-width:1100px){.top nav{font-size:14px}.top nav a{padding:6px 8px}}
+/* footer: everything centred */
+footer .wrap{flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:14px}
+footer .f-nav{justify-content:center;order:0}
+footer .wrap > span:last-child{order:0}
+/* cards and doors change colour under the mouse */
+.card,.door{transition:background-color .25s,border-color .25s}
+.card:hover,.door:hover{background:var(--mint-soft);border-color:var(--mint)}
+/* carousel arrows: round, quiet, fill on hover */
+.car-nav button,.tcar-nav button{width:48px;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--forest);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 10px rgba(16,68,4,.08);transition:background-color .2s,color .2s,border-color .2s}
+.car-nav button:hover,.tcar-nav button:hover{background:var(--forest);color:#fff;border-color:var(--forest)}
+/* clinic testimonials: one in front, the neighbours faded at the sides */
+/* clinic testimonials — modelled on the Foresta Framer template (foresttherapy.framer.ai): white rounded cards in a row,
+   the middle three full, the outer ones smaller and faded, running off both edges of the page */
+.tsec{overflow:hidden}
+.tcar{margin-top:28px}
+.tcar-track{display:flex;align-items:center;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px calc(50% - 160px) 16px;-webkit-overflow-scrolling:touch}
+.tcar-track::-webkit-scrollbar{display:none}
+.tcar-track:focus-visible{outline:2px solid var(--forest);outline-offset:4px;border-radius:14px}
+.tcar .testi{flex:0 0 320px;scroll-snap-align:center;border:0;border-radius:32px;padding:32px;font-size:16px;line-height:1.55;color:var(--ink-soft);gap:16px;opacity:.6;transform:scale(.8);transition:opacity .35s,transform .35s;cursor:pointer}
+.tcar .testi p{margin:0}
+.tcar .testi small{color:var(--ink);font-weight:600;font-size:15px}
+.tcar .testi.on,.tcar .testi.near{opacity:1;transform:none}
+.tcar .testi.on{cursor:auto}
+@media (max-width:760px){.tcar .testi{flex-basis:min(280px,72vw)}.tcar-track{padding-inline:calc(50% - min(140px,36vw))}.tcar .testi.near{opacity:.6;transform:scale(.8)}}
+.tcar-nav{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.hero figure.clip{width:100%;max-width:320px;justify-self:center}
+@media (prefers-reduced-motion:reduce){.tcar .testi{transition:none}}
+/* workshops: the client logos as their own block, with room above and below */
+.clients{background:var(--sand);padding-block:56px}
+.clients .wrap{justify-items:center;text-align:center;gap:22px}
+.clients h2{color:var(--forest)}
+/* "מגיעה לבד" — one line and a button */
+.alone{background:var(--mint-soft);padding-block:30px}
+.alone .wrap{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:center;text-align:center}
+.alone p{margin:0;font-size:18px}
+/* clinic: the opening photo whole (no crop), the treatment clip beside the questions */
+.hero figure.natural{max-width:430px;justify-self:center}
+.hero figure.natural img{aspect-ratio:auto;height:auto}
+.faq-pair{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.faq-pair .stack{max-width:760px}
+figure.clip{margin:0;position:relative}
+figure.clip video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:200px 200px 14px 14px;background:var(--sand)}
+@media (max-width:860px){.faq-pair{grid-template-columns:1fr}figure.clip{max-width:300px;margin-inline:auto}}
+/* products: questions on the right, "חשוב לדעת" on the left — one block */
+.faq-notice{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.faq-notice .faq,.faq-notice .notice{max-width:none;margin-top:0}
+@media (max-width:860px){.faq-notice{grid-template-columns:1fr}}
+/* home: the clinic photo keeps its height */
+.story img.tall{aspect-ratio:4/5}
+/* yoga: four kinds of practice */
+.doors.four{grid-template-columns:repeat(4,1fr)}
+.doors.four .door .body{display:flex;flex-direction:column;gap:10px}
+.doors.four .door .body .btn{margin-top:auto;align-self:flex-start}
+@media (max-width:1099px){.doors.four{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.doors.four{grid-template-columns:1fr}}
+/* articles: the medical note at the end (Yuval 18.11) */
+.disclaimer{font-size:15px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+@media (prefers-reduced-motion:reduce){.top nav a[aria-current]{animation:none}}
+.tcar{min-width:0;max-width:100%}
+
+/* ——— 23.11 evening — palette "אדמה" (Eden's pick). Warm paper and sand instead of the greys; forest #104404 and mint #CDECDA stay
+   the brand core; terracotta (--accent) for hovers, the menu glow and small links. Values: design-lang tokens-adama.css, contrast
+   checked (body 12:1, muted 5.3–6.8:1, --accent-text 5.2:1 or more on every background used here). ——— */
+:root{--paper:#FBF6EE;--sand:#F3E6D6;--card:#FFFCF7;--mint-soft:#E7F3EA;--ink:#3A2F26;--ink-soft:#6A5646;--line:#E4D3BE;--accent:#A94F2D;--accent-ink:#FFF8F0;--accent-soft:#F6DDCC;--accent-text:#944325;--glow:rgba(169,79,45,.30);--grad:linear-gradient(165deg,#FBF6EE 0%,#F3E6D6 55%,#F2D5C2 100%)}
+.top{background:rgba(251,246,238,.92)}
+/* buttons: a soft terracotta ring on hover instead of fading */
+.btn{transition:background-color .2s,box-shadow .2s,transform .2s,color .2s}
+.btn:hover{opacity:1;box-shadow:0 0 0 4px var(--accent-soft),0 6px 18px -6px var(--glow);transform:translateY(-1px)}
+.btn.ghost:hover{background:var(--accent-soft)}
+.cta .btn.ghost:hover{background:transparent}
+/* menu: the page you are on "breathes" (glow that grows and fades, 3.2s); hover gets the same colour */
+.top nav a:hover{background:var(--accent-soft);color:var(--forest);box-shadow:0 0 14px var(--glow)}
+.top nav a[aria-current]{background:var(--accent-soft);color:var(--forest);font-weight:600;box-shadow:0 0 0 1px var(--accent-soft),0 0 18px var(--glow);animation:breathe 3.2s ease-in-out infinite alternate}
+@keyframes breathe{from{box-shadow:0 0 0 1px var(--accent-soft),0 0 10px var(--glow)}to{box-shadow:0 0 0 1px var(--accent-soft),0 0 22px var(--glow)}}
+.mnav nav a[aria-current]{background:var(--accent-soft);border-radius:10px;padding-inline:10px}
+.mnav nav{box-shadow:0 12px 24px rgba(58,47,38,.08)}
+/* cards and doors: warm fill, terracotta edge, a small lift */
+.card,.door{transition:background-color .25s,border-color .25s,transform .25s,box-shadow .25s}
+.card:hover,.door:hover{background:var(--accent-soft);border-color:var(--accent);transform:translateY(-3px);box-shadow:0 14px 30px -16px var(--glow)}
+.cards.titles a.card:hover,.hub a.row:hover{border-color:var(--accent)}
+/* "קראי עוד" and similar small links */
+a.more{color:var(--accent-text);border-bottom-color:var(--accent-soft)}
+a.more:hover{border-color:var(--accent)}
+.card:hover a.more{border-bottom-color:var(--accent)}
+/* carousel arrows */
+.car-nav button,.tcar-nav button{box-shadow:0 2px 10px rgba(58,47,38,.08)}
+.car-nav button:hover,.tcar-nav button:hover{color:var(--paper)}
+/* footer on sand, the e-mail under the name */
+footer{background:var(--sand);border-top:1px solid var(--line)}
+footer .f-mail{color:var(--forest);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);padding-block:6px}
+footer .f-mail:hover{border-color:var(--accent)}
+/* contact page: phone and e-mail for those without WhatsApp */
+.contact-alt{font-size:17px;color:var(--ink-soft)}
+.contact-alt a{color:var(--forest);font-weight:600}
+@media (prefers-reduced-motion:reduce){.top nav a[aria-current]{animation:none}.card:hover,.door:hover,.btn:hover{transform:none}}
+.tic{display:none}   /* the clinic icons stay hidden unless the .t-icons line below is there */
+/* ——— optional extras from the design language: each is ONE line — delete the line to remove it ——— */
+.hero-warm{background:var(--grad)}
+.bg-grid{background:var(--paper) url("../img/pattern-grid.svg") center top/192px 192px}
+.steps-ring{counter-reset:s}.steps-ring .step{counter-increment:s;border-top:0;padding-top:8px;grid-template-columns:none}.steps-ring .step::before{content:counter(s);width:42px;height:42px;border-radius:50%;border:1.5px solid var(--accent);color:var(--accent-text);background:var(--card);display:grid;place-items:center;font-weight:600;font-size:18px}
+.t-icons .tic{display:block;width:40px;height:40px;color:var(--forest);--leaf:var(--accent-soft);margin-bottom:2px}.t-icons .card:hover .tic{--leaf:var(--card)}
+
+/* 30.11: footer social buttons + floating WhatsApp (Yuval's task doc) */
+footer .f-social{display:flex;gap:10px;justify-content:center}
+footer .f-social a{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;background:var(--card,#FFFCF7);border:1px solid var(--line);color:var(--forest);transition:background .2s,color .2s}
+footer .f-social a:hover,footer .f-social a:focus-visible{background:var(--forest);color:#fff}
+footer .f-social svg{width:20px;height:20px}
+.wa-float{position:fixed;z-index:50;inset-inline-end:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#25D366;color:#fff;box-shadow:0 6px 18px rgba(58,47,38,.25);transition:transform .2s}
+.wa-float:hover{transform:scale(1.06)}
+.wa-float:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.wa-float svg{width:30px;height:30px}
+@media print{.wa-float{display:none}}
+@media (max-width:860px){footer{padding-bottom:88px}}
+/* 30.11 (Yuval): contact sections ("בואי נדבר") on the products' light background instead of dark green */
+.cta{background:var(--mint-soft);color:var(--ink)}
+.cta h2,.cta .kicker{color:var(--forest)}
+.cta .btn{background:var(--forest);color:#fff;border-color:var(--forest)}
+.cta .btn.ghost,.cta .btn.ghost:hover{background:transparent;color:var(--forest);border-color:var(--forest)}
+.cta a:focus-visible,.cta button:focus-visible,.cta summary:focus-visible,.cta input:focus-visible,.cta select:focus-visible{outline-color:var(--forest)}
+.cta form.lead label{color:var(--ink)}
+.cta form.lead input,.cta form.lead select{border-color:var(--line)}
+.form-status{margin:0;text-align:center;font-size:16px;line-height:1.6;color:var(--forest);min-height:1.6em}
