@@ -115,4 +115,30 @@
   addEventListener("pageshow", function () {
     [].forEach.call(doc.querySelectorAll("form.lead button[data-t]"), function (b) { b.textContent = b.dataset.t; b.disabled = false; });
   });
+
+  /* newsletter signup (6.12): "המכתב של אדמורה" — plain form POST to the adamora-news worker (no preflight) */
+  [].forEach.call(doc.querySelectorAll("form.news"), function (f) {
+    var b = f.querySelector("button[type=submit]"), st = f.querySelector(".form-status"), em = f.querySelector("input[name=email]");
+    var say = function (t, bad) { st.textContent = t; f.classList.toggle("bad", !!bad); };
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = em.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("צריך כתובת מייל מלאה, למשל name@gmail.com", true); em.focus(); return; }
+      if (!window.fetch) { say("משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.", true); return; }
+      var t = b.textContent; b.textContent = "שולחת…"; b.disabled = true; say("");
+      var fd = new FormData(); fd.append("email", email);
+      var name = f.querySelector("input[name=name]").value.trim(); if (name) fd.append("name", name);
+      var back = function () { b.textContent = t; b.disabled = false; };
+      fetch(f.getAttribute("data-url"), { method: "POST", body: fd })
+        .then(function (r) { return r.json(); })
+        .then(function (j) {
+          back();
+          if (j && j.ok && j.pending) { f.reset(); say("כמעט שם: שלחנו לך מייל עם קישור לאישור. אם הוא לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם."); }
+          else if (j && j.ok) { f.reset(); say("הכתובת הזאת כבר רשומה, והמכתב הבא יגיע אלייך."); }
+          else if (j && j.error === "invalid_email") { say("צריך כתובת מייל מלאה, למשל name@gmail.com", true); em.focus(); }
+          else { say("משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.", true); }
+        })
+        .catch(function () { back(); say("משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.", true); });
+    });
+  });
 })();

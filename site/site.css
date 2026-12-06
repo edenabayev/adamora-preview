@@ -466,3 +466,16 @@ footer .f-social svg{width:20px;height:20px}
 .cta form.lead label{color:var(--ink)}
 .cta form.lead input,.cta form.lead select{border-color:var(--line)}
 .form-status{margin:0;text-align:center;font-size:16px;line-height:1.6;color:var(--forest);min-height:1.6em}
+
+/* newsletter band (6.12): inside the light .cta band */
+.news-band h2{margin-bottom:-4px}
+form.news{display:grid;grid-template-columns:1fr 1.4fr auto;gap:12px;align-items:end;width:100%;max-width:720px;text-align:right}
+form.news label{display:grid;gap:4px;font-size:15px;color:var(--ink)}
+form.news .opt{color:var(--ink-soft)}
+form.news input{font:inherit;font-size:16px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:46px}
+form.news input[dir=ltr]{text-align:left}
+form.news .btn{min-height:46px}
+form.news .form-status{grid-column:1/-1;color:var(--forest)}
+form.news.bad .form-status{color:var(--accent-text)}
+.news-note{font-size:14px;line-height:1.6;max-width:62ch;color:var(--ink-soft);margin:0}
+@media (max-width:700px){form.news{grid-template-columns:1fr}form.news .btn{width:100%;justify-content:center}}
