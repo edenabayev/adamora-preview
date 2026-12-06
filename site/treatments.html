@@ -24,8 +24,8 @@
 <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
 <link rel="preload" href="../fonts/assistant-hebrew.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../style.css?v=2">
-<link rel="stylesheet" href="site.css?v=31">
-<script src="site.js?v=7" defer></script>
+<link rel="stylesheet" href="site.css?v=32">
+<script src="site.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">דילוג לתוכן הראשי</a>
@@ -110,6 +110,18 @@
     <span><a href="accessibility.html">הצהרת נגישות</a> · <a href="privacy.html">מדיניות פרטיות</a> · <span class="nowrap">© 2026 אדמורה – Adamora</span></span>
   </div>
 </footer>
+<aside class="news-pop" id="news-pop" aria-labelledby="news-pop-t" hidden>
+  <button type="button" class="news-pop-x" aria-label="סגירה"><span aria-hidden="true">✕</span></button>
+  <p class="news-pop-t" id="news-pop-t">המכתב של אדמורה</p>
+  <p class="news-pop-what">פעם בשבוע: מאמר חדש, משהו קטן לתרגל, ומה קורה בסדנאות.</p>
+  <p class="news-gift">מתנה להרשמה: שובר של 10% הנחה לטיפול או למוצרים, שמגיע אלייך במייל.</p>
+  <form class="news news-mini" data-url="https://adamora-news.edenabayev.workers.dev/api/subscribe" data-ok="כמעט שם: שלחנו לך מייל עם קישור לאישור. אם הוא לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם." novalidate>
+    <label><span class="sr-only">מייל</span><input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="המייל שלך" required maxlength="160"></label>
+    <button class="btn" type="submit">להרשמה</button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+  <p class="news-note">ההרשמה מרצון. נשמור את המייל (והשם, אם תרצי) רק כדי לשלוח לך את המכתב של אדמורה. אפשר להסיר את עצמך בכל רגע, מהקישור שבתחתית כל מייל. <a href="privacy.html#newsletter">מדיניות הפרטיות</a></p>
+</aside>
 <a class="wa-float" href="https://wa.link/64q9ls" aria-label="שליחת הודעה ליובל בוואטסאפ"><svg aria-hidden="true" focusable="false"><use href="../img/icons.svg#i-whatsapp"></use></svg></a>
 </body>
 </html>

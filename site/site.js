@@ -116,29 +116,57 @@
     [].forEach.call(doc.querySelectorAll("form.lead button[data-t]"), function (b) { b.textContent = b.dataset.t; b.disabled = false; });
   });
 
-  /* newsletter signup (6.12): "המכתב של אדמורה" — plain form POST to the adamora-news worker (no preflight) */
+  /* newsletter signup (6.12): "המכתב של אדמורה" — plain form POST to the adamora-news worker (no preflight).
+     Popup (#news-pop): once half the page is read or after 35 s (never in the first 8 s), not while the band
+     is on screen; after closing it stays away for 30 days, after signing up for good. One small flag in
+     localStorage ("adamora-news"), no personal details. */
+  var NKEY = "adamora-news", nget = function () { try { return JSON.parse(localStorage.getItem(NKEY) || "null") || {}; } catch (e) { return {}; } };
+  var nset = function (o) { try { localStorage.setItem(NKEY, JSON.stringify(o)); } catch (e) {} };
   [].forEach.call(doc.querySelectorAll("form.news"), function (f) {
-    var b = f.querySelector("button[type=submit]"), st = f.querySelector(".form-status"), em = f.querySelector("input[name=email]");
+    var b = f.querySelector("button[type=submit]"), st = f.querySelector(".form-status"), em = f.querySelector("input[name=email]"), nm = f.querySelector("input[name=name]");
     var say = function (t, bad) { st.textContent = t; f.classList.toggle("bad", !!bad); };
+    var BAD = "צריך כתובת מייל מלאה, למשל name@gmail.com", OOPS = "משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.";
     f.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = em.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say("צריך כתובת מייל מלאה, למשל name@gmail.com", true); em.focus(); return; }
-      if (!window.fetch) { say("משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.", true); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(BAD, true); em.focus(); return; }
+      if (!window.fetch) { say(OOPS, true); return; }
       var t = b.textContent; b.textContent = "שולחת…"; b.disabled = true; say("");
       var fd = new FormData(); fd.append("email", email);
-      var name = f.querySelector("input[name=name]").value.trim(); if (name) fd.append("name", name);
+      if (nm && nm.value.trim()) fd.append("name", nm.value.trim());
       var back = function () { b.textContent = t; b.disabled = false; };
       fetch(f.getAttribute("data-url"), { method: "POST", body: fd })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           back();
-          if (j && j.ok && j.pending) { f.reset(); say("כמעט שם: שלחנו לך מייל עם קישור לאישור. אם הוא לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם."); }
-          else if (j && j.ok) { f.reset(); say("הכתובת הזאת כבר רשומה, והמכתב הבא יגיע אלייך."); }
-          else if (j && j.error === "invalid_email") { say("צריך כתובת מייל מלאה, למשל name@gmail.com", true); em.focus(); }
-          else { say("משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.", true); }
+          if (j && j.ok) { f.reset(); nset({ joined: 1 }); say(j.pending ? f.getAttribute("data-ok") : "הכתובת הזאת כבר רשומה, והמכתב הבא יגיע אלייך."); }
+          else if (j && j.error === "invalid_email") { say(BAD, true); em.focus(); }
+          else { say(OOPS, true); }
         })
-        .catch(function () { back(); say("משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.", true); });
+        .catch(function () { back(); say(OOPS, true); });
     });
   });
+  var pop = doc.getElementById("news-pop"), nst = nget();
+  if (pop && !nst.joined && !(nst.closed && Date.now() - nst.closed < 30 * 864e5)) {
+    var t0 = Date.now(), shown = false, band = doc.getElementById("newsletter");
+    var show = function () {
+      if (shown) return;
+      if (Date.now() - t0 < 8000) { setTimeout(show, 8000 - (Date.now() - t0)); return; }
+      if (band) { var r = band.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
+      if (nget().joined) return;
+      shown = true; pop.hidden = false; doc.body.classList.add("pop-open");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("on"); }); });
+      removeEventListener("scroll", onScroll);
+    };
+    var onScroll = function () { var h = doc.documentElement; if ((h.scrollTop + innerHeight) / h.scrollHeight > 0.5) show(); };
+    addEventListener("scroll", onScroll, { passive: true });
+    setTimeout(show, 35000);
+    var close = function () {
+      pop.classList.remove("on"); doc.body.classList.remove("pop-open");
+      setTimeout(function () { pop.hidden = true; }, 300);
+      if (!nget().joined) nset({ closed: Date.now() });
+    };
+    pop.querySelector(".news-pop-x").addEventListener("click", close);
+    addEventListener("keydown", function (e) { if (e.key === "Escape" && shown && !pop.hidden) close(); });
+  }
 })();
