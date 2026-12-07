@@ -116,7 +116,7 @@
     [].forEach.call(doc.querySelectorAll("form.lead button[data-t]"), function (b) { b.textContent = b.dataset.t; b.disabled = false; });
   });
 
-  /* newsletter signup (6.12): "המכתב של אדמורה" — plain form POST to the adamora-news worker (no preflight).
+  /* newsletter signup (6.12, renamed 7.12): "הניוזלטר של אדמורה" — plain form POST to the adamora-news worker (no preflight).
      Popup (#news-pop): once half the page is read or after 35 s (never in the first 8 s), not while the band
      is on screen; after closing it stays away for 30 days, after signing up for good. One small flag in
      localStorage ("adamora-news"), no personal details. */
@@ -128,18 +128,20 @@
     var BAD = "צריך כתובת מייל מלאה, למשל name@gmail.com", OOPS = "משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.";
     f.addEventListener("submit", function (e) {
       e.preventDefault();
-      var email = em.value.trim();
+      var email = em.value.trim(), name = nm ? nm.value.trim() : "";
+      if (nm && !name) { say("רק לכתוב שם, כדי שיופיע על השובר.", true); nm.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(BAD, true); em.focus(); return; }
       if (!window.fetch) { say(OOPS, true); return; }
       var t = b.textContent; b.textContent = "שולחת…"; b.disabled = true; say("");
       var fd = new FormData(); fd.append("email", email);
-      if (nm && nm.value.trim()) fd.append("name", nm.value.trim());
+      if (name) fd.append("name", name);
+      if (f.getAttribute("data-source")) fd.append("source", f.getAttribute("data-source"));
       var back = function () { b.textContent = t; b.disabled = false; };
       fetch(f.getAttribute("data-url"), { method: "POST", body: fd })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           back();
-          if (j && j.ok) { f.reset(); nset({ joined: 1 }); say(j.pending ? f.getAttribute("data-ok") : "הכתובת הזאת כבר רשומה, והמכתב הבא יגיע אלייך."); }
+          if (j && j.ok) { f.reset(); nset({ joined: 1 }); say(j.pending ? f.getAttribute("data-ok") : "הכתובת הזאת כבר רשומה, והניוזלטר הבא יגיע אלייך."); }
           else if (j && j.error === "invalid_email") { say(BAD, true); em.focus(); }
           else { say(OOPS, true); }
         })

@@ -92,16 +92,16 @@
 
 <section class="cta news-band" id="newsletter">
   <div class="wrap stack" style="justify-items:center">
-    <h2>המכתב של אדמורה</h2>
+    <h2>הניוזלטר של אדמורה</h2>
     <p>פעם בשבוע: מאמר חדש, משהו קטן לתרגל, ומה קורה בסדנאות.</p>
     <p class="news-gift">מתנה להרשמה: שובר של 10% הנחה לטיפול או למוצרים, שמגיע אלייך במייל.</p>
-    <form class="news" data-url="https://adamora-news.edenabayev.workers.dev/api/subscribe" data-ok="כמעט שם: שלחנו לך מייל עם קישור לאישור. אם הוא לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם." novalidate>
-      <label><span>שם <span class="opt">(לא חובה)</span></span><input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+    <form class="news" data-url="https://adamora-news.edenabayev.workers.dev/api/subscribe" data-ok="כמעט שם: שלחנו לך מייל עם קישור לאישור, ומיד אחרי האישור יגיע אלייך גם השובר. אם המייל לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם." data-source="site-band" novalidate>
+      <label>שם<input type="text" name="name" autocomplete="name" required maxlength="80"></label>
       <label>מייל<input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" required maxlength="160"></label>
       <button class="btn" type="submit">להרשמה</button>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
-    <p class="news-note">ההרשמה מרצון. נשמור את המייל (והשם, אם תרצי) רק כדי לשלוח לך את המכתב של אדמורה. אפשר להסיר את עצמך בכל רגע, מהקישור שבתחתית כל מייל. <a href="../privacy.html#newsletter">מדיניות הפרטיות</a></p>
+    <p class="news-note">ההרשמה מרצון. נשמור את השם והמייל רק כדי לשלוח לך את הניוזלטר של אדמורה ואת השובר. אפשר להסיר את עצמך בכל רגע, מהקישור שבתחתית כל מייל. <a href="../privacy.html#newsletter">מדיניות הפרטיות</a></p>
   </div>
 </section>
 
@@ -119,15 +119,16 @@
 </footer>
 <aside class="news-pop" id="news-pop" aria-labelledby="news-pop-t" hidden>
   <button type="button" class="news-pop-x" aria-label="סגירה"><span aria-hidden="true">✕</span></button>
-  <p class="news-pop-t" id="news-pop-t">המכתב של אדמורה</p>
+  <p class="news-pop-t" id="news-pop-t">הניוזלטר של אדמורה</p>
   <p class="news-pop-what">פעם בשבוע: מאמר חדש, משהו קטן לתרגל, ומה קורה בסדנאות.</p>
   <p class="news-gift">מתנה להרשמה: שובר של 10% הנחה לטיפול או למוצרים, שמגיע אלייך במייל.</p>
-  <form class="news news-mini" data-url="https://adamora-news.edenabayev.workers.dev/api/subscribe" data-ok="כמעט שם: שלחנו לך מייל עם קישור לאישור. אם הוא לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם." novalidate>
+  <form class="news news-mini" data-url="https://adamora-news.edenabayev.workers.dev/api/subscribe" data-ok="כמעט שם: שלחנו לך מייל עם קישור לאישור, ומיד אחרי האישור יגיע אלייך גם השובר. אם המייל לא מגיע תוך כמה דקות, שווה להציץ גם בתיקיית הספאם." data-source="site-popup" novalidate>
+    <label><span class="sr-only">שם</span><input type="text" name="name" autocomplete="name" placeholder="השם שלך" required maxlength="80"></label>
     <label><span class="sr-only">מייל</span><input type="email" name="email" autocomplete="email" inputmode="email" dir="ltr" placeholder="המייל שלך" required maxlength="160"></label>
     <button class="btn" type="submit">להרשמה</button>
     <p class="form-status" role="status" aria-live="polite"></p>
   </form>
-  <p class="news-note">ההרשמה מרצון. נשמור את המייל (והשם, אם תרצי) רק כדי לשלוח לך את המכתב של אדמורה. אפשר להסיר את עצמך בכל רגע, מהקישור שבתחתית כל מייל. <a href="../privacy.html#newsletter">מדיניות הפרטיות</a></p>
+  <p class="news-note">ההרשמה מרצון. נשמור את השם והמייל רק כדי לשלוח לך את הניוזלטר של אדמורה ואת השובר. אפשר להסיר את עצמך בכל רגע, מהקישור שבתחתית כל מייל. <a href="../privacy.html#newsletter">מדיניות הפרטיות</a></p>
 </aside>
 <a class="wa-float" href="https://wa.link/64q9ls" aria-label="שליחת הודעה ליובל בוואטסאפ"><svg aria-hidden="true" focusable="false"><use href="../../img/icons.svg#i-whatsapp"></use></svg></a>
 </body>
