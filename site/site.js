@@ -116,33 +116,102 @@
     [].forEach.call(doc.querySelectorAll("form.lead button[data-t]"), function (b) { b.textContent = b.dataset.t; b.disabled = false; });
   });
 
-  /* newsletter signup (6.12, renamed 7.12): "הניוזלטר של אדמורה" — plain form POST to the adamora-news worker (no preflight).
+  /* newsletter signup (6.12, renamed 7.12, Turnstile 20.12): "הניוזלטר של אדמורה" — plain form POST to the adamora-news worker (no preflight).
      Popup (#news-pop): once half the page is read or after 35 s (never in the first 8 s), not while the band
      is on screen; after closing it stays away for 30 days, after signing up for good. One small flag in
      localStorage ("adamora-news"), no personal details. */
   var NKEY = "adamora-news", nget = function () { try { return JSON.parse(localStorage.getItem(NKEY) || "null") || {}; } catch (e) { return {}; } };
   var nset = function (o) { try { localStorage.setItem(NKEY, JSON.stringify(o)); } catch (e) {} };
+
+  /* Turnstile (20.12): Cloudflare's check that a person, not a bot, fills the newsletter form. The server
+     (adamora-news, src/signup.ts) accepts a signup only with a fresh one-time token from it. The script is
+     loaded only when someone starts on a form or the popup opens, so pages stay as light as before.
+     "interaction-only": most people see nothing; a box to tick shows only when something looks off. */
+  var TS_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit", tsLoading = null;
+  var tsScript = function () {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!tsLoading) tsLoading = new Promise(function (ok, no) {
+      var s = doc.createElement("script"); s.src = TS_SRC; s.async = true;
+      s.onload = function () { window.turnstile ? ok(window.turnstile) : no(); };
+      s.onerror = function () { tsLoading = null; no(); };
+      doc.head.appendChild(s);
+    });
+    return tsLoading;
+  };
+  var TICK = "רק לסמן את הריבוע שהופיע, כדי שנדע שזו את ולא רובוט.";
+  var tsPrep = function (f) {   // render the form's widget once; resolves with turnstile, or null if it can't load
+    if (f._tsReady) return f._tsReady;
+    var box = f.querySelector(".ts"), key = f.getAttribute("data-sitekey");
+    if (!window.Promise) return null;
+    if (!box || !key) return Promise.resolve(null);
+    var ts = f._ts = { id: null, token: "", interactive: false, wait: [] };
+    var done = function (tok) { ts.token = tok || ""; var w = ts.wait; ts.wait = []; w.forEach(function (fn) { fn(ts.token); }); };
+    f._tsReady = tsScript().then(function (api) {
+      ts.id = api.render(box, {
+        sitekey: key, appearance: "interaction-only", size: "flexible", language: "he", theme: "light",
+        callback: function (tok) { ts.interactive = false; if (f._say && f._say.text === TICK) f._say(""); done(tok); },
+        "expired-callback": function () { ts.token = ""; },
+        "error-callback": function () { done(""); },
+        "before-interactive-callback": function () { ts.interactive = true; if (f._say) f._say(TICK); }
+      });
+      return api;
+    }).catch(function () { f._tsReady = null; return null; });
+    return f._tsReady;
+  };
+  var tsToken = function (f) {  // the token to send now: waits for it, or "" if Turnstile isn't there
+    return tsPrep(f).then(function (api) {
+      var ts = f._ts;
+      if (!api || !ts || ts.id === null) return "";
+      if (ts.token && !api.isExpired(ts.id)) return ts.token;
+      return new Promise(function (ok) {
+        ts.wait.push(ok);
+        var t0 = Date.now();
+        var check = function () {
+          if (ts.wait.indexOf(ok) < 0) return;                                        // the token came
+          if (ts.interactive && Date.now() - t0 < 180000) return setTimeout(check, 1000); // she's ticking the box
+          ts.wait.splice(ts.wait.indexOf(ok), 1); ok("");                              // send anyway, the server decides
+        };
+        setTimeout(check, 15000);
+      });
+    });
+  };
+  var tsReset = function (f) {  // a token is good once: after every send, ask for a fresh one
+    var ts = f._ts;
+    if (window.turnstile && ts && ts.id !== null) { ts.token = ""; try { window.turnstile.reset(ts.id); } catch (e) {} }
+  };
+
   [].forEach.call(doc.querySelectorAll("form.news"), function (f) {
     var b = f.querySelector("button[type=submit]"), st = f.querySelector(".form-status"), em = f.querySelector("input[name=email]"), nm = f.querySelector("input[name=name]");
-    var say = function (t, bad) { st.textContent = t; f.classList.toggle("bad", !!bad); };
+    var say = f._say = function (t, bad) { st.textContent = t; f._say.text = t; f.classList.toggle("bad", !!bad); };
     var BAD = "צריך כתובת מייל מלאה, למשל name@gmail.com", OOPS = "משהו השתבש בדרך. אפשר לנסות שוב בעוד רגע.";
+    var WHY = {
+      failed_captcha: "הבדיקה שמוודאת שזו את ולא רובוט לא הושלמה. אפשר ללחוץ שוב על \"להרשמה\".",
+      too_many: "היו כאן הרבה הרשמות בזמן האחרון, אז ההרשמה נחה לשעה. אפשר לנסות שוב אחר כך, או לכתוב ליובל בוואטסאפ.",
+      forbidden: "ההרשמה עובדת מתוך האתר adamora.co.il. אפשר לרענן את העמוד ולנסות שוב."
+    };
+    f.addEventListener("focusin", function () { tsPrep(f); });
     f.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (b.disabled) return;
       var email = em.value.trim(), name = nm ? nm.value.trim() : "";
       if (nm && !name) { say("רק לכתוב שם, כדי שיופיע על השובר.", true); nm.focus(); return; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { say(BAD, true); em.focus(); return; }
-      if (!window.fetch) { say(OOPS, true); return; }
-      var t = b.textContent; b.textContent = "שולחת…"; b.disabled = true; say("");
-      var fd = new FormData(); fd.append("email", email);
-      if (name) fd.append("name", name);
-      if (f.getAttribute("data-source")) fd.append("source", f.getAttribute("data-source"));
-      var back = function () { b.textContent = t; b.disabled = false; };
-      fetch(f.getAttribute("data-url"), { method: "POST", body: fd })
+      if (!window.fetch || !window.Promise) { say(OOPS, true); return; }
+      var t = b.textContent; b.textContent = "שולחת…"; b.disabled = true; say(f._ts && f._ts.interactive ? TICK : "");
+      var back = function () { b.textContent = t; b.disabled = false; tsReset(f); };
+      tsToken(f).then(function (token) {
+        var fd = new FormData(); fd.append("email", email);
+        if (name) fd.append("name", name);
+        if (f.getAttribute("data-source")) fd.append("source", f.getAttribute("data-source"));
+        if (token) fd.append("cf-turnstile-response", token);
+        return fetch(f.getAttribute("data-url"), { method: "POST", body: fd });
+      })
         .then(function (r) { return r.json(); })
         .then(function (j) {
           back();
           if (j && j.ok) { f.reset(); nset({ joined: 1 }); say(j.pending ? f.getAttribute("data-ok") : "הכתובת הזאת כבר רשומה, והניוזלטר הבא יגיע אלייך."); }
           else if (j && j.error === "invalid_email") { say(BAD, true); em.focus(); }
+          else if (j && WHY[j.error]) { say(WHY[j.error], true); }
           else { say(OOPS, true); }
         })
         .catch(function () { back(); say(OOPS, true); });
@@ -157,6 +226,7 @@
       if (band) { var r = band.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) return; }
       if (nget().joined) return;
       shown = true; pop.hidden = false; doc.body.classList.add("pop-open");
+      var pf = pop.querySelector("form.news"); if (pf) tsPrep(pf);
       requestAnimationFrame(function () { requestAnimationFrame(function () { pop.classList.add("on"); }); });
       removeEventListener("scroll", onScroll);
     };

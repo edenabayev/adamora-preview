@@ -478,6 +478,9 @@ form.news input[dir=ltr]{text-align:left}
 form.news input::placeholder{color:var(--ink-soft);opacity:1;text-align:right}
 form.news .btn{min-height:46px}
 form.news .form-status{grid-column:1/-1;color:var(--forest)}
+/* Turnstile (20.12): empty unless Cloudflare needs a tick; then the box spans the form */
+form.news .ts{grid-column:1/-1;min-width:0}
+form.news .ts:empty{display:none}
 form.news .form-status:empty{display:none}
 form.news.bad .form-status{color:var(--accent-text)}
 .news-note{font-size:14px;line-height:1.6;max-width:62ch;color:var(--ink-soft);margin:0}
